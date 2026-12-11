@@ -1,0 +1,750 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: -8; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  --background: 40 50% 97%;
+
+  --foreground: 25 30% 15%;
+
+  --border: 40 25% 88%;
+
+  --card: 40 100% 99%;
+
+  --card-foreground: 25 30% 15%;
+
+  --card-border: 40 25% 88%;
+
+  --sidebar: 40 30% 92%;
+
+  --sidebar-foreground: 25 30% 15%;
+
+  --sidebar-border: 40 25% 88%;
+
+  --sidebar-primary: 16 90% 58%;
+
+  --sidebar-primary-foreground: 0 0% 100%;
+
+  --sidebar-accent: 40 30% 92%;
+
+  --sidebar-accent-foreground: 25 30% 15%;
+
+  --sidebar-ring: 16 90% 58%;
+
+  --popover: 40 100% 99%;
+
+  --popover-foreground: 25 30% 15%;
+
+  --popover-border: 40 25% 88%;
+
+  --primary: 16 90% 58%;
+
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 40 35% 88%;
+
+  --secondary-foreground: 25 30% 15%;
+
+  --muted: 40 30% 92%;
+
+  --muted-foreground: 25 15% 45%;
+
+  --accent: 180 65% 55%;
+
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 75% 55%;
+
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 350 35% 82%;
+  --ring: 350 95% 65%;
+  --chart-1: 180 65% 45%;
+  --chart-2: 200 60% 50%;
+  --chart-3: 140 50% 45%;
+  --chart-4: 210 60% 50%;
+  --chart-5: 280 55% 50%;
+
+  --font-sans: 'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --font-display: 'Pacifico', cursive;
+  --radius: .5rem; /* 8px */
+  --shadow-2xs: 0px 1px 2px 0px hsl(210 15% 20% / 0.04);
+  --shadow-xs: 0px 1px 2px 0px hsl(210 15% 20% / 0.05);
+  --shadow-sm: 0px 1px 3px 0px hsl(210 15% 20% / 0.08), 0px 1px 2px -1px hsl(210 15% 20% / 0.08);
+  --shadow: 0px 2px 4px -1px hsl(210 15% 20% / 0.08), 0px 4px 6px -1px hsl(210 15% 20% / 0.06);
+  --shadow-md: 0px 4px 6px -1px hsl(210 15% 20% / 0.08), 0px 2px 4px -2px hsl(210 15% 20% / 0.08);
+  --shadow-lg: 0px 10px 15px -3px hsl(210 15% 20% / 0.08), 0px 4px 6px -4px hsl(210 15% 20% / 0.06);
+  --shadow-xl: 0px 20px 25px -5px hsl(210 15% 20% / 0.08), 0px 8px 10px -6px hsl(210 15% 20% / 0.06);
+  --shadow-2xl: 0px 25px 50px -12px hsl(210 15% 20% / 0.12);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Custom gradients for TraWell */
+  --gradient-sunset: linear-gradient(135deg, hsl(16, 90%, 58%) 0%, hsl(340, 82%, 52%) 100%);
+  --gradient-ocean: linear-gradient(135deg, hsl(180, 65%, 55%) 0%, hsl(200, 80%, 60%) 100%);
+  --gradient-warm: linear-gradient(135deg, hsl(35, 100%, 65%) 0%, hsl(16, 90%, 58%) 100%);
+  --gradient-sky: linear-gradient(180deg, hsl(40, 100%, 97%) 0%, hsl(180, 65%, 95%) 100%);
+  
+  /* Modern enhanced gradients */
+  --gradient-sunset-enhanced: linear-gradient(135deg, hsl(16, 90%, 58%) 0%, hsl(340, 82%, 52%) 50%, hsl(25, 95%, 65%) 100%);
+  --gradient-ocean-enhanced: linear-gradient(135deg, hsl(180, 65%, 55%) 0%, hsl(200, 80%, 60%) 50%, hsl(160, 70%, 50%) 100%);
+  --gradient-warm-enhanced: linear-gradient(135deg, hsl(35, 100%, 65%) 0%, hsl(16, 90%, 58%) 50%, hsl(45, 95%, 70%) 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --gradient-card: linear-gradient(135deg, hsl(40, 100%, 99%) 0%, hsl(40, 100%, 97%) 100%);
+  --gradient-hero: linear-gradient(135deg, hsl(35, 100%, 65%) 0%, hsl(16, 90%, 58%) 30%, hsl(340, 82%, 52%) 70%, hsl(25, 95%, 65%) 100%);
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+
+  --opaque-button-border-intensity: 9;  /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 350 25% 16%;
+
+  --foreground: 0 0% 95%;
+
+  --border: 350 35% 28%;
+
+  --card: 350 30% 22%;
+
+  --card-foreground: 0 0% 95%;
+
+  --card-border: 350 25% 28%;
+
+  --sidebar: 350 35% 20%;
+
+  --sidebar-foreground: 0 0% 95%;
+
+  --sidebar-border: 350 30% 28%;
+
+  --sidebar-primary: 350 95% 65%;
+
+  --sidebar-primary-foreground: 0 0% 100%;
+
+  --sidebar-accent: 350 25% 28%;
+
+  --sidebar-accent-foreground: 0 0% 90%;
+
+  --sidebar-ring: 350 95% 65%;
+
+  --popover: 350 30% 20%;
+
+  --popover-foreground: 0 0% 95%;
+
+  --popover-border: 350 25% 28%;
+
+  --primary: 350 95% 65%;
+
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 350 20% 32%;
+
+  --secondary-foreground: 0 0% 90%;
+
+  --muted: 350 15% 28%;
+
+  --muted-foreground: 0 5% 60%;
+
+  --accent: 350 25% 30%;
+
+  --accent-foreground: 0 0% 90%;
+
+  --destructive: 0 75% 55%;
+
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 350 20% 38%;
+  --ring: 350 95% 65%;
+  --chart-1: 180 65% 60%;
+  --chart-2: 200 60% 65%;
+  --chart-3: 140 50% 60%;
+  --chart-4: 210 60% 65%;
+  --chart-5: 280 55% 65%;
+
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.20);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.25);
+  --shadow-sm: 0px 1px 3px 0px hsl(0 0% 0% / 0.30), 0px 1px 2px -1px hsl(0 0% 0% / 0.30);
+  --shadow: 0px 2px 4px -1px hsl(0 0% 0% / 0.30), 0px 4px 6px -1px hsl(0 0% 0% / 0.25);
+  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0% / 0.30), 0px 2px 4px -2px hsl(0 0% 0% / 0.30);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.35), 0px 4px 6px -4px hsl(0 0% 0% / 0.30);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.40), 0px 8px 10px -6px hsl(0 0% 0% / 0.35);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.50);
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  .no-default-hover-elevate {}
+
+  .no-default-active-elevate {}
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  /* TraWell custom utility classes */
+  .bg-gradient-sunset {
+    background: var(--gradient-sunset);
+  }
+
+  .bg-gradient-ocean {
+    background: var(--gradient-ocean);
+  }
+
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .bg-gradient-sky {
+    background: var(--gradient-sky);
+  }
+
+  .bg-gradient-sunset-enhanced {
+    background: var(--gradient-sunset-enhanced);
+  }
+
+  .bg-gradient-ocean-enhanced {
+    background: var(--gradient-ocean-enhanced);
+  }
+
+  .bg-gradient-warm-enhanced {
+    background: var(--gradient-warm-enhanced);
+  }
+
+  .bg-gradient-glass {
+    background: var(--gradient-glass);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .text-warm-coral {
+    color: hsl(16, 90%, 58%);
+  }
+
+  .text-warm-turquoise {
+    color: hsl(180, 65%, 55%);
+  }
+
+  .text-warm-sand {
+    color: hsl(40, 35%, 88%);
+  }
+
+  .bg-warm-coral {
+    background-color: hsl(16, 90%, 58%);
+  }
+
+  .bg-warm-turquoise {
+    background-color: hsl(180, 65%, 55%);
+  }
+
+  .bg-warm-sand {
+    background-color: hsl(40, 35%, 88%);
+  }
+
+  .border-warm-coral {
+    border-color: hsl(16, 90%, 58%);
+  }
+
+  .border-warm-turquoise {
+    border-color: hsl(180, 65%, 55%);
+  }
+
+  .border-warm-sand {
+    border-color: hsl(40, 35%, 88%);
+  }
+
+  .hover\:bg-warm-coral\/10:hover {
+    background-color: hsl(16, 90%, 58%, 0.1);
+  }
+
+  .hover\:bg-warm-turquoise\/10:hover {
+    background-color: hsl(180, 65%, 55%, 0.1);
+  }
+
+  .hover\:scale-105:hover {
+    transform: scale(1.05);
+  }
+
+  .transition-all {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-transform {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transform-gpu {
+    transform: translateZ(0);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slideInLeft {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  /* Modern glassmorphism effects */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-card-dark {
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Pulse glow animation */
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(242, 106, 79, 0.2);
+    }
+    50% {
+      box-shadow: 0 0 20px rgba(242, 106, 79, 0.4);
+    }
+  }
+
+  .animate-pulseGlow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  /* Gradient animation */
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  /* Scale on hover with smooth transition */
+  .hover-scale {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Modern shadow effects */
+  .shadow-modern {
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .shadow-modern-lg {
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15), 0 8px 16px -4px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Text gradient effects */
+  .text-gradient-sunset {
+    background: linear-gradient(135deg, hsl(16, 90%, 58%), hsl(340, 82%, 52%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+    padding: 0.15em 0.25em 0.35em 0.15em;
+    margin: -0.15em -0.25em -0.35em -0.15em;
+    line-height: 1.2;
+  }
+
+  .text-gradient-ocean {
+    background: linear-gradient(135deg, hsl(180, 65%, 55%), hsl(200, 80%, 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+    padding: 0.15em 0.25em 0.35em 0.15em;
+    margin: -0.15em -0.25em -0.35em -0.15em;
+    line-height: 1.2;
+  }
+
+  /* Interactive button effects */
+  .btn-modern {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-modern:hover::before {
+    left: 100%;
+  }
+
+  /* New modern button styles */
+  .btn-gradient {
+    background: linear-gradient(135deg, hsl(16, 90%, 58%) 0%, hsl(340, 82%, 52%) 50%, hsl(25, 95%, 65%) 100%);
+    border: none;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .btn-gradient:hover::before {
+    opacity: 1;
+  }
+  
+  .btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-glass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s ease;
+  }
+  
+  .btn-glass:hover::before {
+    left: 100%;
+  }
+  
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .btn-outline-glow {
+    background: transparent;
+    border: 2px solid hsl(16, 90%, 58%);
+    color: hsl(16, 90%, 58%);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-outline-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, hsl(16, 90%, 58%), hsl(340, 82%, 52%));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+  
+  .btn-outline-glow:hover::before {
+    opacity: 1;
+  }
+  
+  .btn-outline-glow:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+  }
+
+  .btn-3d {
+    background: linear-gradient(145deg, #ff6b6b, #e55a5a);
+    border: none;
+    color: white;
+    position: relative;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  
+  .btn-3d:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  }
+  
+  .btn-3d:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .btn-subtle {
+    background: linear-gradient(135deg, hsl(16, 90%, 58%) 0%, hsl(340, 82%, 52%) 100%);
+    border: none;
+    color: white;
+    position: relative;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .btn-subtle:hover {
+    background: linear-gradient(135deg, hsl(16, 90%, 62%) 0%, hsl(340, 82%, 56%) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  }
+  
+  .btn-subtle:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Stagger animation for lists */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+}
